@@ -707,8 +707,9 @@
 <script>
 (function(){
   var KEY="puppet_info_preferences_v1";
+  var COOKIE_PATH=location.pathname.replace(/[^/]*$/,"");
   var state={region_id:"all",view:"current",genre:"all",schema_version:1,region_views:{}};
-  function save(){ try{ document.cookie=KEY+"="+encodeURIComponent(JSON.stringify(state))+"; Max-Age="+(365*24*60*60)+"; Path=/mb/; SameSite=Lax; Secure"; }catch(e){} }
+  function save(){ try{ document.cookie=KEY+"="+encodeURIComponent(JSON.stringify(state))+"; Max-Age="+(365*24*60*60)+"; Path="+COOKIE_PATH+"; SameSite=Lax; Secure"; }catch(e){} }
   function load(){ try{ var m=document.cookie.match(new RegExp("(?:^|; )"+KEY+"=([^;]*)")); if(!m) return; var v=JSON.parse(decodeURIComponent(m[1])); if(v && v.schema_version===1){ if(["current","next","news","archive"].indexOf(v.view)>=0) state.view=v.view; if(["all","puppet","story"].indexOf(v.genre)>=0) state.genre=v.genre; if(typeof v.region_id==="string") state.region_id=v.region_id; if(v.region_views && typeof v.region_views==="object") state.region_views=v.region_views; } }catch(e){} }
   var viewBtns=document.querySelectorAll("[data-view]"), genreBtns=document.querySelectorAll("[data-genre]");
   var regionSel=document.getElementById("region-select");
@@ -760,7 +761,7 @@
   genreBtns.forEach(function(b){ b.addEventListener("click", function(){ state.genre=b.getAttribute("data-genre"); save(); render(); }); });
   function setRegion(v){ state.region_id=v; if(v!=="all"){ state.region_views[v]=(state.region_views[v]||0)+1; } save(); render(); }
   regionSel.addEventListener("change", function(){ if(regionSel.value) setRegion(regionSel.value); });
-  document.getElementById("reset-prefs").addEventListener("click", function(){ try{ document.cookie=KEY+"=; Max-Age=0; Path=/mb/; SameSite=Lax; Secure"; }catch(e){} state.view="current"; state.genre="all"; state.region_id="all"; state.region_views={}; render(); });
+  document.getElementById("reset-prefs").addEventListener("click", function(){ try{ document.cookie=KEY+"=; Max-Age=0; Path="+COOKIE_PATH+"; SameSite=Lax; Secure"; }catch(e){} state.view="current"; state.genre="all"; state.region_id="all"; state.region_views={}; render(); });
   load(); render();
 })();
 </script>
