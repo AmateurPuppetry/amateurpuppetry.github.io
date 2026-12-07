@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アマチュア人形劇＆おはなし会ニュース｜アマチュア人形劇の薦め</title>
+<meta name="description" content="地域で活動する人形劇とおはなし会の予定をお知らせします。">
+<link rel="stylesheet" href="style.css?v=20261208a">
+<style>
+.news-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px}
+.news-tabs button,.genre-tabs button{font:inherit;font-size:.95rem;font-weight:700;padding:8px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);cursor:pointer}
+.news-tabs button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow)}
+.genre-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.genre-tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.region-line{margin:10px 0 0;font-size:.98rem}
+.region-line select{font:inherit;font-size:.95rem;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;max-width:100%}
+.news-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.news-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;border-radius:14px}
+.news-tabs .vt-sub{font-size:.8rem;font-weight:400;color:var(--muted)}
+.news-tabs .vt-main{font-size:1rem;font-weight:800}
+.region-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.region-chips button{font:inherit;font-size:.92rem;font-weight:700;padding:7px 13px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);cursor:pointer}
+.region-chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.region-more{margin:8px 0 0;font-size:.95rem}
+.event{border:3px solid var(--line);border-radius:18px;padding:18px 20px;margin:16px 0;background:#fff}
+.event h3{margin:6px 0 8px;font-size:1.22rem;line-height:1.5}
+.event .meta{margin:.2em 0;font-size:1rem}
+.event .src{font-size:.9rem;color:var(--muted);margin-top:10px}
+.tag{display:inline-block;font-size:.82rem;font-weight:800;border-radius:999px;padding:1px 12px;margin-right:6px;color:#fff}
+.tag.puppet{background:var(--red)} .tag.story{background:var(--blue)}
+.event .date{font-weight:900;font-size:1.05rem}
+.empty-box{background:var(--paper);border:3px dashed #e5d5b8;border-radius:18px;padding:20px 22px;margin:16px 0;text-align:center}
+.reset-line{margin-top:26px;font-size:.9rem}
+.reset-line button{font:inherit;font-size:.9rem;padding:6px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="site"><div class="site-in">
+<a class="logo" href="index.html"><span class="gloves" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--blue)"></i></span>アマチュア人形劇の薦め</a>
+<nav class="main" aria-label="メインメニュー"><ul><li><a href="index.html">トップ</a></li><li><a href="art.html">芸術</a></li><li><a href="anyone.html">誰でも</a></li><li><a href="together.html">仲間と観客</a></li><li><a href="family.html">家族と地域</a></li><li><a href="start.html">始め方</a></li><li class="news"><a href="news.html" aria-current="page">ニュース</a></li><li class="culture"><a href="culture/">人形劇文化</a></li></ul></nav>
+</div></header>
+<main>
+<div class="hero">
+<span class="kicker">アマチュア人形劇＆おはなし会ニュース</span>
+<h1>地域の舞台は、<br>近くで開かれています</h1>
+<p class="lead">各地で人形劇やおはなし会を開いている皆さんの活動を応援するページです。公演やおはなし会の予定を、主催者の公式ページへの案内とあわせてお知らせします。</p>
+</div>
+<div class="guide">
+<img src="img/guide-woman.jpg" alt="エプロン姿の案内役の女性のイラスト">
+<p><span class="who">案内役から、ひとこと</span>図書館や児童ホームでは、毎月のように人形劇やおはなし会が開かれています。申し込みや参加の詳しいことは、それぞれの公式ページで確認してくださいね。</p>
+</div>
+
+<section>
+<h2 class="c-green">人形劇とおはなし会の予定</h2>
+<div class="news-tabs" role="group" aria-label="期間を選ぶ">
+<button type="button" data-view="current" aria-pressed="true"><span class="vt-sub">12月</span><span class="vt-main">今月の予定 (75)</span></button>
+<button type="button" data-view="next" aria-pressed="false"><span class="vt-sub">1月</span><span class="vt-main">来月の予定 (10)</span></button>
+<button type="button" data-view="news" aria-pressed="false"><span class="vt-sub">活動・募集</span><span class="vt-main">ニュース</span></button>
+<button type="button" data-view="archive" aria-pressed="false"><span class="vt-sub">アーカイブ</span><span class="vt-main">過去の記録</span></button>
+</div>
+<div class="genre-tabs" role="group" aria-label="種類を選ぶ">
+<button type="button" data-genre="all" aria-pressed="true">すべて</button>
+<button type="button" data-genre="puppet" aria-pressed="false">人形劇</button>
+<button type="button" data-genre="story" aria-pressed="false">おはなし会</button>
+</div>
+<p class="region-line" style="font-weight:700">◎ 地域を選ぶ</p>
+<div class="region-chips" id="region-chips" role="group" aria-label="地域を選ぶ"></div>
+<p class="region-more"><label>その他の地域：<select id="region-select" aria-label="その他の地域を選ぶ"></select></label></p>
+
+<div id="panel-current">
+<p id="list-count-current" style="margin-top:14px"></p>
+<div id="event-list-current">
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/10（木）・12/17（木）・12/12（土）・12/26（土）</span></p>
+<h3><span class="tag story">おはなし会</span>幼児向けおはなし会（中央図書館）</h3>
+<p class="meta">木曜日は午後4時〜4時30分、土曜日は午後2時45分〜3時15分。中央図書館1階おはなしのへやで開かれます。木曜は「おはなし広場」、土曜は図書館職員が担当します。</p><p class="meta">対象：おおむね3歳〜小学校低学年（未就学児は保護者同伴）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12278" target="_blank" rel="noopener noreferrer">１２月〔幼児～〕おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>おはなし世界一周</h3>
+<p class="meta">午後2時45分〜3時15分、中央図書館1階おはなしのへや。「おはなし広場」の皆さんが担当します。</p><p class="meta">対象：幼児以上／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?pid=12280" target="_blank" rel="noopener noreferrer">１２月〔幼児～〕おはなし世界一周</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/10（木）・12（土）・17（木）・19（土）・26（土）</span></p>
+<h3><span class="tag story">おはなし会</span>乳幼児おはなし会（中央図書館）</h3>
+<p class="meta">午前11時〜11時20分、中央図書館1階おはなしのへや。日によって図書館職員や「おはなししるば」「おはなし広場」「おはなしたまごの会」の皆さんが担当します。</p><p class="meta">対象：0〜2歳と保護者／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/kidslibcontents?1=&amp;pid=12277" target="_blank" rel="noopener noreferrer">１２月〔乳幼児〕おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/13（日）・12/27（日）</span></p>
+<h3><span class="tag story">おはなし会</span>小学生おはなし会（中央図書館）</h3>
+<p class="meta">午後2時45分〜3時15分、中央図書館1階おはなしのへや。13日は「おはなしたまごの会」、27日は図書館職員が担当します。</p><p class="meta">対象：小学生（保護者の同伴もできます）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12279" target="_blank" rel="noopener noreferrer">１２月〔小学生〕おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>クリスマスおはなし会（中央図書館）</h3>
+<p class="meta">午後2時45分〜3時15分、中央図書館1階おはなしのへやで開かれる、クリスマスのおはなし会です。</p><p class="meta">対象：3歳くらい〜小学生（未就学児は保護者同伴）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12352" target="_blank" rel="noopener noreferrer">クリスマスおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/9（水）・12/16（水）・12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>幼児向けおはなし会（下馬図書館）</h3>
+<p class="meta">午後3時30分〜4時、下馬図書館1階子ども室絵本コーナーで開かれます。</p><p class="meta">対象：3歳くらい〜小学生（大人も参加できます）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12240" target="_blank" rel="noopener noreferrer">１２月〔幼児～〕おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/9（水）・12/16（水）・12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>経堂図書館のおはなし会</h3>
+<p class="meta">各日午後3時30分〜4時、経堂図書館おはなしのへや。9日・23日は「すいようのおはなし会」、16日は「グレーテルの会のおはなしをきく会」です。</p><p class="meta">対象：3歳〜小学校低学年くらいと保護者／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12248" target="_blank" rel="noopener noreferrer">１２月〔小学生〕　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/18（金）</span></p>
+<h3><span class="tag story">おはなし会</span>赤ちゃんへのおはなし会（世田谷図書館）</h3>
+<p class="meta">午前10時30分〜11時、世田谷図書館おはなしのへや。「おはなし広場」の皆さんが担当します。</p><p class="meta">対象：0〜2歳くらいと保護者／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?pid=12347" target="_blank" rel="noopener noreferrer">12月〔乳幼児〕赤ちゃんへのおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>せたがやにこにこおはなし会</h3>
+<p class="meta">午後2時30分〜3時、世田谷図書館おはなしのへやで開かれます。</p><p class="meta">対象：3歳くらい〜小学生（保護者の同伴もできます）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?pid=12345" target="_blank" rel="noopener noreferrer">12月〔幼児～〕せたがやにこにこおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">12/9（水）・12/16（水）・12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>水曜日のおはなし会（世田谷図書館）</h3>
+<p class="meta">各日午後3時30分〜4時、世田谷図書館おはなしのへや。「おはなし広場」の皆さんが担当します。</p><p class="meta">対象：3歳くらい〜小学校低学年（保護者の同伴もできます）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?pid=12344" target="_blank" rel="noopener noreferrer">12月〔幼児～〕水曜日のおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都江戸川区" data-genres="puppet">
+<p><span class="date">12/12（土）</span></p>
+<h3><span class="tag puppet">人形劇</span>人形劇『ねずみのすもう』</h3>
+<p class="meta">午後2時〜2時45分、上一色コミュニティセンター。「おはなしばこ」の皆さんによる人形劇です。</p><p class="meta">対象：小学生以下（未就学児は保護者同伴）／無料、申し込みは不要です。</p>
+<p class="src">引用元：江戸川区｜<a href="https://www.city.edogawa.tokyo.jp/event/261212nezumi-2.html" target="_blank" rel="noopener noreferrer">人形劇『ねずみのすもう』（上一色コミュニティセンター）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都江戸川区" data-genres="story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>クリスマスおはなし会（篠崎子ども図書館）</h3>
+<p class="meta">午前10時30分〜11時30分、篠崎子ども図書館おはなしコーナーで開かれます。</p><p class="meta">対象：3歳以上の幼児〜小学生（幼児は保護者同伴）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：江戸川区｜<a href="https://www.city.edogawa.tokyo.jp/e026/sports/bunka/kensaku/26121111shnzkk.html" target="_blank" rel="noopener noreferrer">クリスマスおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都江戸川区" data-genres="story">
+<p><span class="date">12/26（土）</span></p>
+<h3><span class="tag story">おはなし会</span>こじかおはなし会</h3>
+<p class="meta">午後3時〜3時30分、中央図書館こども図書室おはなしのへやで開かれます。</p><p class="meta">対象：3歳以上の子どもと保護者／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：江戸川区｜<a href="https://www.city.edogawa.tokyo.jp/e026/sports/bunka/kensaku/2612118chuo.html" target="_blank" rel="noopener noreferrer">こじかおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都江戸川区" data-genres="story">
+<p><span class="date">12/17（木）</span></p>
+<h3><span class="tag story">おはなし会</span>なかざわさんのあかちゃんおはなし会</h3>
+<p class="meta">午前10時30分〜11時、中央図書館こども図書室おはなしのへや。中沢恵子さんが担当します。</p><p class="meta">対象：1歳前後の乳幼児と保護者／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：江戸川区｜<a href="https://www.city.edogawa.tokyo.jp/e026/sports/bunka/kensaku/2612115chuo.html" target="_blank" rel="noopener noreferrer">なかざわさんのあかちゃんおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都江戸川区" data-genres="story">
+<p><span class="date">12/18（金）</span></p>
+<h3><span class="tag story">おはなし会</span>ひらけ！おはなしえほんランド</h3>
+<p class="meta">午後3時〜4時、文化スポーツプラザ1階サウンドルームで開かれます。</p><p class="meta">対象：未就学児〜小学生／無料、申し込みは不要です。</p>
+<p class="src">引用元：江戸川区｜<a href="https://www.city.edogawa.tokyo.jp/event/csp43.html" target="_blank" rel="noopener noreferrer">ひらけ！おはなしえほんランド</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都江戸川区" data-genres="story">
+<p><span class="date">12/9（水）</span></p>
+<h3><span class="tag story">おはなし会</span>おはなしねむの木おはなし会</h3>
+<p class="meta">午前10時30分〜11時、中央図書館4階視聴覚ホールで開かれるおはなし会です。</p>
+<p class="src">引用元：江戸川区｜<a href="https://www.city.edogawa.tokyo.jp/e026/sports/bunka/kensaku/2612113chuo.html" target="_blank" rel="noopener noreferrer">おはなしねむの木おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都大田区" data-genres="story">
+<p><span class="date">12/12（土）</span></p>
+<h3><span class="tag story">おはなし会</span>ヒッポさんのクリスマスおはなしかい</h3>
+<p class="meta">午後2時〜4時、大田区洗足区民センター。NPO法人読み聞かせネットワークヒッポの皆さんによる、絵本の読み聞かせとアドベントカレンダー作りです。</p><p class="meta">対象：大田区内在住・在学の小学生と保護者／300円、事前の申し込みが必要です（12月11日午後7時まで）。</p>
+<p class="src">引用元：おおたまなびの森（大田区）｜<a href="https://otamanabi-no-mori.city.ota.tokyo.jp/events/t0PYqI3q0O" target="_blank" rel="noopener noreferrer">〔講座・イベント〕ヒッポさんのクリスマスおはなしかい「えほんのよみきかせとアドベントカレンダー」</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都足立区" data-genres="story">
+<p><span class="date">12/9（水）・12/10（木）・12/17（木）・12/23（水）・12/24（木）</span></p>
+<h3><span class="tag story">おはなし会</span>舎人図書館のおはなし会</h3>
+<p class="meta">舎人図書館2階読み語りコーナー。10日・17日・24日は2〜4歳向けが午前10時30分〜10時50分、0〜2歳向けが午前11時〜11時20分。9日・23日は4歳〜小学生向けが午後3時15分〜3時45分です。10日は「みなずきの会」の皆さんが担当します。</p><p class="meta">無料、事前の申し込みは不要で、当日先着順の受付です。</p>
+<p class="src">引用元：足立区｜<a href="https://www.city.adachi.tokyo.jp/toshokan/20261206toneri.html" target="_blank" rel="noopener noreferrer">舎人図書館：おはなし会(12月6・9・10・17・23・24日)</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都足立区" data-genres="story">
+<p><span class="date">12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>やよい図書館のおはなし会</h3>
+<p class="meta">午後3時30分〜4時、やよい図書館読み語り室で開かれます。</p><p class="meta">対象：幼児〜小学生／無料、事前の申し込みは不要で、当日の受付です。</p>
+<p class="src">引用元：足立区｜<a href="https://www.city.adachi.tokyo.jp/toshokan/chiikibunka/toshokan/1223yayoi.html" target="_blank" rel="noopener noreferrer">やよい図書館：おはなし会（12月23日）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都足立区" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>あだち絵本シアター「クリスマス紙芝居＆工作会」</h3>
+<p class="meta">午前10時30分〜11時30分と午後1時30分〜2時30分、こども支援センターげんき研修室3。中央図書館の催しです。</p><p class="meta">対象：午前は未就学児と保護者、午後は小学1〜3年生と保護者／無料、事前の申し込みが必要で抽選です（午後の回は12月14日まで申込期間を延長）。</p>
+<p class="src">引用元：足立区｜<a href="https://www.city.adachi.tokyo.jp/toshokan/20261220adachiehontheater.html" target="_blank" rel="noopener noreferrer">〖午後の回のみ申込期間を延長しました・12月20日開催〗あだち絵本シアター「クリスマス紙芝居＆工作会」</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都足立区" data-genres="story">
+<p><span class="date">12/9（水）・12/11（木）・12/16（水）・12/18（金）・12/23（水）・12/25（木）</span></p>
+<h3><span class="tag story">おはなし会</span>中央図書館のおはなし会</h3>
+<p class="meta">中央図書館で毎週水・金曜日に開かれるおはなし会です。水曜日は小学生向けが午後3時30分から。金曜日は2〜3歳向けが午前10時20分、0〜1歳向けが午前11時10分、3歳以上向けが午後3時から始まります。</p>
+<p class="src">引用元：足立区｜<a href="https://www.city.adachi.tokyo.jp/toshokan/chuo_ohanashikai.html" target="_blank" rel="noopener noreferrer">中央図書館：おはなし会は毎週水・金曜日に開催しています</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都足立区" data-genres="story">
+<p><span class="date">12/13（日）</span></p>
+<h3><span class="tag story">おはなし会</span>やよい図書館クリスマススペシャルおはなし会</h3>
+<p class="meta">午後3時〜4時、中央本町地域学習センター2階レクホールで開かれる、クリスマスの特別なおはなし会です。</p><p class="meta">対象：幼児〜小学生／無料です。</p>
+<p class="src">引用元：足立区｜<a href="https://www.city.adachi.tokyo.jp/toshokan/chiikibunka/toshokan/1213yayoi.html" target="_blank" rel="noopener noreferrer">やよい図書館：クリスマススペシャルおはなし会（12月13日）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都足立区" data-genres="story">
+<p><span class="date">12/16（水）</span></p>
+<h3><span class="tag story">おはなし会</span>竹の塚図書館のおはなし会</h3>
+<p class="meta">竹の塚地域学習センター4階ホールで開かれます。0〜3歳向けは午前10時〜10時30分と午前10時40分〜11時10分（ホール・ステージ）、幼児〜小学生向けは午後3時15分〜3時45分（ホール・ロビー）です。</p>
+<p class="src">引用元：足立区｜<a href="https://www.city.adachi.tokyo.jp/toshokan/chiikibunka/toshokan/2612take.html" target="_blank" rel="noopener noreferrer">竹の塚図書館：12月のおはなし会のお知らせ（12月2日・16日）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都足立区" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>伊興図書館クリスマススペシャルおはなし会</h3>
+<p class="meta">午前10時30分〜11時15分、伊興地域学習センター3階レクリエーションホールで開かれる、クリスマスの特別なおはなし会です。</p><p class="meta">対象：幼児〜小学生／無料です。</p>
+<p class="src">引用元：足立区｜<a href="https://www.city.adachi.tokyo.jp/toshokan/chiikibunka/toshokan/1220ikou.html" target="_blank" rel="noopener noreferrer">伊興図書館：クリスマススペシャルおはなし会（12月20日）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都足立区" data-genres="story">
+<p><span class="date">12/17（木）・12/24（木）</span></p>
+<h3><span class="tag story">おはなし会</span>やよい図書館あかちゃんおはなし会</h3>
+<p class="meta">やよい図書館読み語り室。17日は午前10時30分〜10時50分と午前11時〜11時20分、24日は午前11時〜11時20分です。</p><p class="meta">対象：0〜3歳／無料です。</p>
+<p class="src">引用元：足立区｜<a href="https://www.city.adachi.tokyo.jp/toshokan/chiikibunka/toshokan/121724.html" target="_blank" rel="noopener noreferrer">やよい図書館：あかちゃんおはなし会（12月17日・24日）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都江東区" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>東陽図書館「冬のおはなし会」</h3>
+<p class="meta">江東区教育センター1階第2研修室。赤ちゃん向けは午後2時〜2時30分、幼児・小学生向けは午後3時〜3時30分です。</p><p class="meta">対象：赤ちゃん〜小学生と保護者（子どものみの参加もできます）／事前の申し込みは不要です。</p>
+<p class="src">引用元：江東区立図書館｜<a href="https://www.koto-lib.tokyo.jp/viewer/info.html?id=2216" target="_blank" rel="noopener noreferrer">〖東陽図書館〗「冬のおはなし会」開催のお知らせ</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都江東区" data-genres="story">
+<p><span class="date">12/13（日）</span></p>
+<h3><span class="tag story">おはなし会</span>豊洲図書館クリスマスおはなし会</h3>
+<p class="meta">午後1時30分〜2時15分と午後3時〜3時45分、豊洲図書館11階おはなしのへやキッズ。おはなしのへやの運営ボランティアの皆さんが担当します。</p><p class="meta">対象：3歳〜小学生（未就学児は保護者同伴）／事前の申し込みが必要です。</p>
+<p class="src">引用元：江東区立図書館｜<a href="https://www.koto-lib.tokyo.jp/viewer/info.html?g=15&amp;id=2308" target="_blank" rel="noopener noreferrer">豊洲図書館クリスマスおはなし会を開催します</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都杉並区" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>絵本ライブ／親と子でたのしむおはなし会28</h3>
+<p class="meta">午前10時30分〜11時10分、中央図書館地下ホール。主催は「こどもの成長を護る杉並ネットワーク」です。</p><p class="meta">対象：乳幼児からの子どもと保護者、教育関係者、絵本に関心のある人／無料、原則として事前の申し込みが必要です（12月16日まで）。</p>
+<p class="src">引用元：杉並区立図書館｜<a href="https://www.library.city.suginami.tokyo.jp/events/1455.html" target="_blank" rel="noopener noreferrer">12月20日「絵本ライブ／親と子でたのしむおはなし会28」（中央図書館）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都杉並区" data-genres="story">
+<p><span class="date">12/9（水）・12/16（水）・12/20（日）・12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>中央図書館のおはなし会</h3>
+<p class="meta">各日午後3時30分〜4時、中央図書館2階おはなしのへやで開かれます。</p><p class="meta">対象：幼児〜小学生と保護者／事前の申し込みは不要です。</p>
+<p class="src">引用元：杉並区立図書館｜<a href="https://www.library.city.suginami.tokyo.jp/events/3148.html" target="_blank" rel="noopener noreferrer">中央図書館 12月 イベント・展示情報</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都杉並区" data-genres="puppet story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag puppet">人形劇</span><span class="tag story">おはなし会</span>クリスマスおたのしみ会（高井戸図書館）</h3>
+<p class="meta">午後2時〜3時、高井戸図書館2階多目的ホール。人形劇やハンドベルなどがあるクリスマスの催しで、「ベルシスターズ」の皆さんが出演します。</p><p class="meta">対象：幼児〜小学生と保護者／事前の申し込みが必要です。</p>
+<p class="src">引用元：杉並区立図書館｜<a href="https://www.library.city.suginami.tokyo.jp/events/3204.html" target="_blank" rel="noopener noreferrer">12月19日　クリスマスおたのしみ会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都杉並区" data-genres="story">
+<p><span class="date">12/12（土）・12/14（月）・12/16（水）・12/19（土）・12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>永福図書館のおはなし会</h3>
+<p class="meta">永福図書館2階おはなしのへや。3歳〜小学生向けは12日が午前11時30分〜正午、16日・23日が午後3時〜3時30分、19日が午前11時30分〜正午。乳児向けのあかちゃんおはなし会は14日午前10時30分〜11時です。</p><p class="meta">事前の申し込みは不要です。</p>
+<p class="src">引用元：杉並区立図書館｜<a href="https://www.library.city.suginami.tokyo.jp/events/3168.html" target="_blank" rel="noopener noreferrer">永福図書館 12月こどもイベント・展示情報</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都杉並区" data-genres="story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>ぽかぽかキラキラ 冬のスペシャルおはなし会</h3>
+<p class="meta">午後3時〜4時、方南図書館で開かれる冬の特別なおはなし会です。</p><p class="meta">対象：幼児〜小学生と保護者／事前の申し込みは不要です。</p>
+<p class="src">引用元：杉並区立図書館｜<a href="https://www.library.city.suginami.tokyo.jp/events/3087.html" target="_blank" rel="noopener noreferrer">方南図書館 12月 こどもイベント・展示情報</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都杉並区" data-genres="story">
+<p><span class="date">12/12（土）・12/26（土）</span></p>
+<h3><span class="tag story">おはなし会</span>今川図書館のおはなし会</h3>
+<p class="meta">各日午後2時〜2時30分、今川図書館2階おはなしのこべやで開かれます。</p><p class="meta">対象：子どもと保護者／事前の申し込みは不要です。</p>
+<p class="src">引用元：杉並区立図書館｜<a href="https://www.library.city.suginami.tokyo.jp/events/3137.html" target="_blank" rel="noopener noreferrer">今川図書館 12月 イベント・展示情報</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都豊島区" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>中央図書館 冬のスペシャルおはなし会（幼児・小学生向け）</h3>
+<p class="meta">午後2時30分〜3時ごろ、中央図書館5階会議室で開かれる冬の特別なおはなし会です。</p><p class="meta">対象：一人で座って聞ける幼児・小学生／事前の申し込みが必要です。</p>
+<p class="src">引用元：豊島区立図書館｜<a href="https://www.library.toshima.tokyo.jp/info?1=&amp;pid=4731" target="_blank" rel="noopener noreferrer">要事前申込〖14時30分スタート（幼児＆小学生向け）〗中央図書館　冬のスペシャルおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都豊島区" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>中央図書館 冬のスペシャルおはなし会（0〜2歳向け）</h3>
+<p class="meta">午前10時30分〜11時ごろ、中央図書館5階会議室で開かれる冬の特別なおはなし会です。</p><p class="meta">対象：0〜2歳と保護者／事前の申し込みが必要です。※告知の時点で定員に達しています。</p>
+<p class="src">引用元：豊島区立図書館｜<a href="https://www.library.toshima.tokyo.jp/info?1=&amp;pid=4730" target="_blank" rel="noopener noreferrer">定員になりました〖10時30分スタート（0.1.2さい向け）〗中央図書館　冬のスペシャルおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都豊島区" data-genres="story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>千早図書館クリスマスおはなし会</h3>
+<p class="meta">午後2時30分から、千早図書館臨時窓口2階で開かれるクリスマスのおはなし会です。</p><p class="meta">対象：3歳〜小学生。</p>
+<p class="src">引用元：豊島区立図書館｜<a href="https://www.library.toshima.tokyo.jp/info?1=&amp;pid=4754" target="_blank" rel="noopener noreferrer">千早図書館『クリスマスおはなし会』</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都豊島区" data-genres="story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>目白図書館クリスマスおはなし会</h3>
+<p class="meta">目白図書館地下の目白第一区民集会室。午後2時からと午後3時からの2回、各回30分ほどです。</p><p class="meta">対象：小学生まで／事前の申し込みが必要です。</p>
+<p class="src">引用元：豊島区立図書館｜<a href="https://www.library.toshima.tokyo.jp/info?1=&amp;pid=4726" target="_blank" rel="noopener noreferrer">目白図書館〖２部：15時から〗「クリスマスおはなし会」（12/19）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都豊島区" data-genres="story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>駒込図書館クリスマスおはなしのはこスペシャル</h3>
+<p class="meta">午後2時30分〜3時30分、駒込地域文化創造館4階音楽室で開かれる、クリスマスの特別なおはなし会です。</p><p class="meta">対象：幼児〜小学生と保護者／事前の申し込みが必要です。※告知の時点で定員に達しています。</p>
+<p class="src">引用元：豊島区立図書館｜<a href="https://www.library.toshima.tokyo.jp/info?1=&amp;pid=4738" target="_blank" rel="noopener noreferrer">〖定員に達しました〗駒込図書館　クリスマスおはなしのはこスペシャル</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都豊島区" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>上池袋図書館クリスマスおんがくおはなし会</h3>
+<p class="meta">午前11時〜正午、上池袋図書館1階おはなしのへや。東京音楽大学の学生の皆さんも参加する、音楽といっしょのおはなし会です。</p><p class="meta">事前の申し込みは不要です。</p>
+<p class="src">引用元：豊島区立図書館｜<a href="https://www.library.toshima.tokyo.jp/info?pid=4707" target="_blank" rel="noopener noreferrer">上池袋図書館「クリスマスおんがくおはなし会」（12/20）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都多摩市" data-genres="puppet">
+<p><span class="date">12/12（土）</span></p>
+<h3><span class="tag puppet">人形劇</span>わくわくポケット人形劇</h3>
+<p class="meta">午後2時〜2時45分、唐木田菖蒲館2階ホール。唐木田児童館の催しで、人形劇サークル「わくわくポケット」の皆さんが出演します。</p><p class="meta">対象：未就学児〜高校生／無料、事前の申し込みが必要です。</p>
+<p class="src">引用元：多摩市｜<a href="https://www.city.tama.lg.jp/kosodate/1008019/1008033/1011290/1014059/1021746.html" target="_blank" rel="noopener noreferrer">わくわくポケット人形劇（唐木田児童館）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都多摩市" data-genres="story">
+<p><span class="date">12/9（水）</span></p>
+<h3><span class="tag story">おはなし会</span>おはなし玉手箱（落合児童館）</h3>
+<p class="meta">午後2時30分〜3時、落合児童館工作室。「なかよし文庫」の皆さんが読み聞かせをします。</p><p class="meta">対象：未就学児・小学生。</p>
+<p class="src">引用元：多摩市｜<a href="https://www.city.tama.lg.jp/kosodate/1008019/1008033/1011289/1017109/1017110.html" target="_blank" rel="noopener noreferrer">おはなし玉手箱（落合児童館）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都多摩市" data-genres="story">
+<p><span class="date">12/12（土）・12/13（日）・12/19（土）・12/20（日）・12/26（土）</span></p>
+<h3><span class="tag story">おはなし会</span>中央図書館のおはなし会</h3>
+<p class="meta">中央図書館おはなしのへや。12日は午後2時〜2時30分、13日は午前11時15分〜正午、19日は午前11時〜11時30分と午後2時30分〜2時45分、20日は午前11時〜11時45分、26日は午前11時〜11時30分です。16日と25日には冬のスペシャルおはなし会（午後3時30分〜4時）もあります。</p><p class="meta">対象：幼児〜小学生／定例会は事前の申し込み不要です（スペシャルおはなし会の16日は申し込みが必要、25日は不要です）。</p>
+<p class="src">引用元：多摩市立図書館｜<a href="https://www.library.tama.tokyo.jp/info?pid=3571" target="_blank" rel="noopener noreferrer">中央図書館　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都多摩市" data-genres="story">
+<p><span class="date">12/12（土）・12/16（水）</span></p>
+<h3><span class="tag story">おはなし会</span>唐木田のあかちゃんおはなし会</h3>
+<p class="meta">各日午前11時〜11時20分、唐木田児童館フェアリールームで開かれます。</p><p class="meta">対象：0〜2歳。</p>
+<p class="src">引用元：多摩市立図書館｜<a href="https://www.library.tama.tokyo.jp/info?pid=3559" target="_blank" rel="noopener noreferrer">唐木田図書館　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都多摩市" data-genres="story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>唐木田図書館のおはなし会</h3>
+<p class="meta">午前11時〜11時30分、唐木田図書館じどうコーナーで開かれます。</p><p class="meta">対象：幼児〜小学生。</p>
+<p class="src">引用元：多摩市立図書館｜<a href="https://www.library.tama.tokyo.jp/info?pid=3559" target="_blank" rel="noopener noreferrer">唐木田図書館　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都多摩市" data-genres="story">
+<p><span class="date">12/9（水）・12/12（土）・12/15（火）・12/16（水）・12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>聖ヶ丘図書館のおはなし会</h3>
+<p class="meta">聖ヶ丘図書館。幼児以上向けは9日・16日・23日が午後3時15分〜3時45分と午後3時50分〜4時20分、12日が午後2時〜2時30分。0歳以上向けは15日午前11時〜11時20分（地下1階プレイルーム）です。</p>
+<p class="src">引用元：多摩市立図書館｜<a href="https://www.library.tama.tokyo.jp/info?pid=3389" target="_blank" rel="noopener noreferrer">聖ヶ丘図書館　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都多摩市" data-genres="story">
+<p><span class="date">12/12（土）</span></p>
+<h3><span class="tag story">おはなし会</span>永山図書館のおはなし会</h3>
+<p class="meta">午前11時〜11時30分と午後3時〜3時30分、永山図書館。「おはなしぽんぽこ」の皆さんが読み聞かせをします。</p><p class="meta">対象：幼児〜小学校低学年。</p>
+<p class="src">引用元：多摩市立図書館｜<a href="https://www.library.tama.tokyo.jp/info?pid=3549" target="_blank" rel="noopener noreferrer">永山図書館　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都多摩市" data-genres="story">
+<p><span class="date">12/12（土）</span></p>
+<h3><span class="tag story">おはなし会</span>東寺方図書館のおはなし会</h3>
+<p class="meta">午前11時〜11時30分、東寺方図書館。「The Wonder World!」の皆さんが読み聞かせをします。</p>
+<p class="src">引用元：多摩市立図書館｜<a href="https://www.library.tama.tokyo.jp/info?pid=3551" target="_blank" rel="noopener noreferrer">東寺方図書館　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都多摩市" data-genres="story">
+<p><span class="date">12/12（土）・12/15（火）・12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>関戸図書館のおはなし会</h3>
+<p class="meta">関戸図書館。「きいてたのしむおはなし会」は12日・19日の午後3時〜3時30分で、「多摩おはなしネットワーク」の皆さんが担当します（4歳くらい〜大人向け）。「あかちゃんおはなし会」は15日午前10時30分〜11時です（0〜2歳と保護者向け）。</p>
+<p class="src">引用元：多摩市立図書館｜<a href="https://www.library.tama.tokyo.jp/info?pid=3554" target="_blank" rel="noopener noreferrer">関戸図書館　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都東久留米市" data-genres="story">
+<p><span class="date">12/12（土）</span></p>
+<h3><span class="tag story">おはなし会</span>クリスマスおはなし会（東部図書館）</h3>
+<p class="meta">午前11時〜正午、東部地域センター1階講習室。「みくりおはなしの会」とおはなし会ボランティアの皆さんが協力します。</p><p class="meta">対象：保護者同伴の幼児・小学生／事前の申し込みが必要です（12月10日まで）。</p>
+<p class="src">引用元：東久留米市｜<a href="https://www.city.higashikurume.lg.jp/library/1024999/1030028.html" target="_blank" rel="noopener noreferrer">クリスマスおはなし会 [2026年12月12日開催]</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都東久留米市" data-genres="story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>クリスマスおはなし会（滝山図書館）</h3>
+<p class="meta">西部地域センター2階滝山図書館多目的室。午後2時〜2時30分と午後3時〜3時30分の2回です。</p><p class="meta">対象：幼児〜小学生（保護者の同伴もできます）／事前の申し込みが必要です（12月17日まで）。</p>
+<p class="src">引用元：東久留米市｜<a href="https://www.city.higashikurume.lg.jp/library/1024999/1030029.html" target="_blank" rel="noopener noreferrer">クリスマスおはなし会 [2026年12月19日開催]</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都東久留米市" data-genres="story">
+<p><span class="date">12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>冬のおはなし会（中央図書館）</h3>
+<p class="meta">午前11時〜11時30分、中央図書館1階えほんのもりで開かれる冬のおはなし会です。</p><p class="meta">対象：3歳〜小学生（保護者の同伴もできます）／申し込みは不要です。</p>
+<p class="src">引用元：東久留米市｜<a href="https://www.city.higashikurume.lg.jp/library/1024999/1030047.html" target="_blank" rel="noopener noreferrer">冬のおはなし会 ［2026年12月20日開催］</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都東久留米市" data-genres="story">
+<p><span class="date">12/21（月）</span></p>
+<h3><span class="tag story">おはなし会</span>ひよこクリスマスおはなし会</h3>
+<p class="meta">午前10時30分〜11時、西部地域センター2階滝山図書館多目的室で開かれる、小さい子向けのクリスマスおはなし会です。</p><p class="meta">対象：0〜2歳と保護者／事前の申し込みが必要です（12月20日まで）。</p>
+<p class="src">引用元：東久留米市｜<a href="https://www.city.higashikurume.lg.jp/library/1024999/1030030.html" target="_blank" rel="noopener noreferrer">ひよこクリスマスおはなし会 [2026年12月21日開催]</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都東久留米市" data-genres="puppet story">
+<p><span class="date">12/23（水）</span></p>
+<h3><span class="tag puppet">人形劇</span><span class="tag story">おはなし会</span>冬のおたのしみ会（ひばりが丘図書館）</h3>
+<p class="meta">南部地域センター2階講習室1・2。午前11時〜11時45分と午後3時〜3時45分の2回です。人形劇や読み聞かせなどがあります。</p><p class="meta">対象：乳幼児〜小学生と保護者／事前の申し込みが必要です（12月22日まで）。</p>
+<p class="src">引用元：東久留米市｜<a href="https://www.city.higashikurume.lg.jp/library/1024999/1030031.html" target="_blank" rel="noopener noreferrer">冬のおたのしみ会 [2026年12月23日開催]</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県横浜市" data-genres="story">
+<p><span class="date">12/14（月）</span></p>
+<h3><span class="tag story">おはなし会</span>おはなしのはらっぱ（菅田地区センター）</h3>
+<p class="meta">午前10時30分〜11時、菅田地区センタープレイルームで開かれます（1月11日にも開催）。</p><p class="meta">対象：乳幼児と保護者／事前の申し込みは不要で、当日先着順です。</p>
+<p class="src">引用元：横浜市 市民利用施設等イベント情報｜<a href="https://cgi.city.yokohama.lg.jp/common/event2/event_detail.html?id=111570" target="_blank" rel="noopener noreferrer">「おはなしのはらっぱ」2026</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県横浜市" data-genres="story">
+<p><span class="date">12/16（水）・12/26（土）</span></p>
+<h3><span class="tag story">おはなし会</span>緑図書館のおはなし会</h3>
+<p class="meta">緑図書館地下1階会議室。赤ちゃんと楽しむおはなし会は16日午前10時30分〜10時50分と午前11時15分〜11時35分（0〜2歳向け）。土曜日のおはなし会は26日午後3時30分〜3時50分（3歳以上向け）です。</p><p class="meta">事前の申し込みは不要です。</p>
+<p class="src">引用元：横浜市（緑図書館）｜<a href="https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/tshokan/midori/ohanashikai.html" target="_blank" rel="noopener noreferrer">おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県横浜市" data-genres="story">
+<p><span class="date">12/10（木）・12/17（木）・12/20（日）</span></p>
+<h3><span class="tag story">おはなし会</span>旭図書館のおはなし会</h3>
+<p class="meta">旭図書館。親子向けおはなし会は10日・17日午前10時30分から（1階会議室、0〜2歳と保護者向け）。子どもおはなし会は20日午前11時から（1階こどもとしょしつ奥、3歳以上向け）です。1月にも開催があります。</p><p class="meta">申し込みは不要です。</p>
+<p class="src">引用元：横浜市旭図書館｜<a href="https://www.city.yokohama.lg.jp/asahi/event-bosyu/sonota/kodomoohanasikai.files/0006_20260402.pdf" target="_blank" rel="noopener noreferrer">旭図書館のおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県横浜市" data-genres="story">
+<p><span class="date">12/17（木）・12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>保土ケ谷図書館のおはなし会</h3>
+<p class="meta">保土ケ谷図書館2階会議室。親子おはなし会は17日午前10時30分〜11時ごろ（0〜2歳と保護者向け、申し込みが必要）。土曜日のおはなし会は19日午前10時30分〜11時ごろで、読み聞かせボランティアの皆さんが担当します（5歳くらいから、申し込み不要・当日先着順）。1月にも開催があります。</p>
+<p class="src">引用元：横浜市（保土ケ谷図書館）｜<a href="https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/tshokan/hodogaya/event/ohanashi.html" target="_blank" rel="noopener noreferrer">保土ケ谷図書館　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県横浜市" data-genres="story">
+<p><span class="date">12/10（木）・12/17（木）</span></p>
+<h3><span class="tag story">おはなし会</span>仲町台地区センターのおはなし会</h3>
+<p class="meta">各日午前11時〜11時30分、仲町台地区センター。10日は「はぐはぐ」、17日は「おはなしのはなたば」の皆さんが担当します。</p><p class="meta">対象：赤ちゃん〜未就園児と保護者／無料です。</p>
+<p class="src">引用元：仲町台地区センター｜<a href="https://www.tsuzuki-koryu.org/nakamachidai/info/%E3%80%8A%E7%9F%A5%E3%82%89%E3%81%9B%E3%80%91%E5%9C%B0%E5%8C%BA%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%A0%E3%82%88%E3%82%8A12%E6%9C%88%E5%8F%B7-3/" target="_blank" rel="noopener noreferrer">〖お知らせ〗地区センターだより12月号</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県横浜市" data-genres="story">
+<p><span class="date">12/16（水）</span></p>
+<h3><span class="tag story">おはなし会</span>おはなしのポケット クリスマス会</h3>
+<p class="meta">午前10時30分〜11時30分、都筑地区センターで開かれるクリスマス会です。</p><p class="meta">対象：横浜市内在住の3歳までの子と保護者／事前の申し込みが必要です（12月11日から受付）。</p>
+<p class="src">引用元：横浜市都筑区（広報よこはま都筑区版）｜<a href="https://www.city.yokohama.lg.jp/tsuzuki/kusei/koho/koho_tsuzuki/R8tzkoho.files/202612web.pdf" target="_blank" rel="noopener noreferrer">広報よこはま 2026年12月号 都筑区版</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県川崎市" data-genres="story">
+<p><span class="date">12/16（水）・12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>川崎図書館のおはなし会</h3>
+<p class="meta">各日午後3時〜3時30分、川崎図書館お話し室で開かれます（1月にも開催があります）。</p><p class="meta">対象：乳幼児〜小学校低学年／事前の申し込みは不要です。</p>
+<p class="src">引用元：川崎市立図書館｜<a href="https://www.library.city.kawasaki.jp/kidsinfocontents?1=&amp;pid=15401" target="_blank" rel="noopener noreferrer">〖川崎図書館〗おはなし会／川崎図書館:2026年12月～2027年2月</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県川崎市" data-genres="story">
+<p><span class="date">12/9（水）・12/12（土）・12/16（水）・12/19（土）・12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>中原図書館のおはなし会</h3>
+<p class="meta">中原図書館。定例おはなし会は9日・16日・23日午後3時〜3時30分（5階しずくのへや、3〜5歳向け）。12日は午前11時〜11時20分が3〜5歳向け、午前11時30分〜正午が6歳〜小学生向けで「おはなしの小箱」の皆さんが担当します。19日は午後2時〜2時45分（6階多目的室、小学生〜大人向け）で「ブックサークル おはなしもり」の皆さんが担当します。</p><p class="meta">申し込みは不要です。</p>
+<p class="src">引用元：川崎市立図書館｜<a href="https://www.library.city.kawasaki.jp/info?1=&amp;pid=16179" target="_blank" rel="noopener noreferrer">〖中原図書館〗おはなし会／2026年10月～2026年12月</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県川崎市" data-genres="story">
+<p><span class="date">12/12（土）・12/14（月）・12/24（木）</span></p>
+<h3><span class="tag story">おはなし会</span>日吉分館のおはなし会</h3>
+<p class="meta">日吉分館児童室。「エプロンおばさんの絵本の時間」は12日午前11時〜11時30分（3歳〜小学校低学年向け）と14日午前11時10分〜11時30分（2〜4歳向け）で、「幸えほんの会」の皆さんが担当します。「ストーリーテリング」は24日午前11時〜11時30分（未就学児向け）で、「語りの会日吉」の皆さんが担当します。1月にも開催があります。</p><p class="meta">申し込みは不要です。</p>
+<p class="src">引用元：川崎市立図書館｜<a href="https://www.library.city.kawasaki.jp/info?1=&amp;pid=16240" target="_blank" rel="noopener noreferrer">〖日吉分館〗おはなし会／2026年12月～2027年1月</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県川崎市" data-genres="story">
+<p><span class="date">12/9（水）・12/12（土）・12/16（水）・12/23（水）</span></p>
+<h3><span class="tag story">おはなし会</span>柿生分館のおはなし会</h3>
+<p class="meta">柿生分館。「かきおおはなしひろば」の皆さんが担当します。9日・16日・23日は3歳以上が午後2時45分〜3時5分、6歳以上が午後3時10分〜3時40分。12日は3歳以上が午前10時30分〜10時50分、6歳以上が午前11時〜11時30分です。</p><p class="meta">申し込みは不要です。</p>
+<p class="src">引用元：川崎市立図書館｜<a href="https://www.library.city.kawasaki.jp/kidsinfocontents?1=&amp;pid=16239" target="_blank" rel="noopener noreferrer">〖柿生分館〗おはなし会のお知らせ</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県川崎市" data-genres="story">
+<p><span class="date">12/9（水）・12/16（水）・12/19（土）・12/26（土）</span></p>
+<h3><span class="tag story">おはなし会</span>宮前図書館のおはなし会</h3>
+<p class="meta">宮前図書館絵本コーナー。「ひよこの楽しいおはなしかい会」は9日・16日午後3時〜3時30分と26日午前10時30分〜11時で、「ぐるーぷひよこ」の皆さんが担当します。「ハイジの土曜日のおはなし会」は19日午前10時30分〜11時で、「ハイジの会」の皆さんが担当します。1月にも開催があります。</p><p class="meta">申し込みは不要です。</p>
+<p class="src">引用元：川崎市立図書館｜<a href="https://www.library.city.kawasaki.jp/kidsinfocontents?1=&amp;pid=16235" target="_blank" rel="noopener noreferrer">おはなし会／宮前図書館:2026年12月～2027年1月</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県相模原市" data-genres="puppet story">
+<p><span class="date">12/19（土）</span></p>
+<h3><span class="tag puppet">人形劇</span><span class="tag story">おはなし会</span>冬の大きなおはなし会（中央区）</h3>
+<p class="meta">相模原市立図書館（中央区）。午前11時〜11時30分は2〜3歳向け、午後3時〜3時45分は4歳〜小学3年生と保護者向けです。人形劇や大型絵本、手遊びなどがあります。</p><p class="meta">無料、事前の申し込みが必要です（12月5日午前9時30分から、広報掲載の二次元コードで受付）。</p>
+<p class="src">引用元：相模原市（広報さがみはら）｜<a href="https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_project_/00_common/koho/sagamihara20261201.pdf" target="_blank" rel="noopener noreferrer">広報さがみはら 令和8年12月1日号 No.1590</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県相模原市" data-genres="puppet story">
+<p><span class="date">12/24（木）</span></p>
+<h3><span class="tag puppet">人形劇</span><span class="tag story">おはなし会</span>冬の大きなおはなし会（橋本）</h3>
+<p class="meta">午後3時開演（午後2時50分開場）、ほねごり杜のホールはしもと多目的室。橋本図書館の催しで、人形劇「だいくとおにろく」と大型絵本の読み聞かせなどがあります。</p><p class="meta">対象：幼児〜小学生（0歳から入場できます）／無料、事前に整理券が必要です。</p>
+<p class="src">引用元：相模原市民文化財団（杜のホールはしもと）｜<a href="https://hall-net.or.jp/02hashimoto/event/11628/" target="_blank" rel="noopener noreferrer">冬の大きなおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県相模原市" data-genres="story">
+<p><span class="date">12/25（金）</span></p>
+<h3><span class="tag story">おはなし会</span>冬の大きなおはなし会（相模大野）</h3>
+<p class="meta">午後3時〜4時、相模大野図書館。絵本の読み聞かせと影絵があります。</p><p class="meta">対象：3歳〜小学生と保護者／無料、事前の申し込みは不要で、当日先着40人です。</p>
+<p class="src">引用元：相模原市（広報さがみはら）｜<a href="https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_project_/00_common/koho/sagamihara20261201.pdf" target="_blank" rel="noopener noreferrer">広報さがみはら 令和8年12月1日号 No.1590</a><br>取得日：2026/12/08</p>
+</article>
+
+
+<article class="event" data-region="千葉県船橋市" data-genres="story">
+<p><span class="date">12/9（水）・12/16（水）ほか</span></p>
+<h3><span class="tag story">おはなし会</span>本とおはなしの会</h3>
+<p class="meta">中央図書館・東図書館は12月9日・16日の午後4時から、西図書館は12月26日の午前11時から、北図書館は12月26日の午後3時から。各図書館のおはなし室で開かれます。</p>
+<p class="meta">対象：3歳児〜小学生と保護者／事前の予約は不要です。</p>
+<p class="meta">昔話や絵本をみんなで楽しむ、図書館の定例のおはなし会です。</p>
+<p class="src">引用元：船橋市図書館｜<a href="https://www.lib.city.funabashi.lg.jp/viewer/info.html?g=12&id=1371" target="_blank" rel="noopener noreferrer">本とおはなしの会（3歳児～小学生向け）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="千葉県船橋市" data-genres="puppet story">
+<p><span class="date">12/12（土）から</span></p>
+<h3><span class="tag puppet">人形劇</span><span class="tag story">おはなし会</span>クリスマスおはなし会</h3>
+<p class="meta">船橋市図書館の4館で開かれる、クリスマスの特別なおはなし会です。西図書館では人形劇「いぬとねことうろこ玉」、中央図書館では人形劇「三びきのこぶた」、東図書館ではフルート演奏の朗読コンサート、北図書館ではブラックシアターがあります。</p>
+<p class="meta">西図書館（3階多目的室）：12月12日・19日、午前10時〜10時30分と午前11時〜11時30分<br>
+中央図書館（3階おはなし室）：12月19日、午前10時30分〜11時と午後3時〜3時30分／12月23日、午後3時〜3時30分<br>
+東図書館（習志野台公民館 第1・第2集会室）：12月12日・23日、午後3時〜3時30分と午後4時〜4時30分<br>
+北図書館（1階おはなし室）：12月12日・19日、午前10時30分〜11時</p>
+<p class="meta">対象：2歳児〜小学生と保護者（未就学児は保護者同伴）／事前の予約はなく、当日の受付です。各回先着順（西・中央・北は20組、東は70人）。</p>
+<p class="src">引用元：船橋市図書館｜<a href="https://www.lib.city.funabashi.lg.jp/viewer/info.html?g=12&id=1354" target="_blank" rel="noopener noreferrer">「クリスマスおはなし会」</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="千葉県船橋市" data-genres="story">
+<p><span class="date">12/12（土）・12/26（土）</span></p>
+<h3><span class="tag story">おはなし会</span>こどもおはなし会</h3>
+<p class="meta">午後2時〜2時30分、塚田公民館1階 第4集会室。絵本の読み聞かせや紙芝居があります。</p>
+<p class="meta">対象：0歳からのお子さんと保護者（小学生は一人での参加もできます）／事前予約は不要です。</p>
+<p class="src">引用元：船橋市｜<a href="https://www.city.funabashi.lg.jp/shisetsu/toshokankominkan/0002/0013/0003/p146711.html" target="_blank" rel="noopener noreferrer">こどもおはなし会のご案内</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="千葉県船橋市" data-genres="story">
+<p><span class="date">12/12（土）・12/17（木）・12/19（土）</span></p>
+<h3><span class="tag story">おはなし会</span>かしの木文庫のおはなし会</h3>
+<p class="meta">船橋市の地域文庫「かしの木文庫」のおはなし会です。12月12日と19日は午前11時からおはなし会、17日は午前10時から幼児向けのおはなし会があります。17日と19日はクリスマス会もあわせて開かれます。</p>
+<p class="src">引用元：かしの木文庫｜<a href="https://www.instagram.com/kashinoki_funabashi/" target="_blank" rel="noopener noreferrer">かしの木文庫 おはなし会（Instagram）</a><br>取得日：2026/12/07</p>
+</article>
+
+<article class="event" data-region="千葉県船橋市" data-genres="story">
+<p><span class="date">12/15（火）</span></p>
+<h3><span class="tag story">おはなし会</span>おはなしの部屋</h3>
+<p class="meta">午前10時30分〜10時45分、新高根児童ホーム。地域の文庫「たんぽぽ文庫」の皆さんによる読み聞かせで、絵本や紙芝居、手遊びがあります。</p>
+<p class="meta">対象：乳幼児と保護者 12組／事前の申し込みが必要です（12月13日午後5時まで）。</p>
+<p class="src">引用元：船橋市｜<a href="https://www.city.funabashi.lg.jp/shisetsu/kosodatesien/0005/0004/0002/shintakane-gyoji.html" target="_blank" rel="noopener noreferrer">児童ホームだより／行事案内（新高根児童ホーム）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="千葉県船橋市" data-genres="puppet">
+<p><span class="date">12/17（木）</span></p>
+<h3><span class="tag puppet">人形劇</span>ちびっこクリスマス会</h3>
+<p class="meta">午前10時30分〜11時30分、新高根児童ホーム。船橋のアマチュア人形劇のグループ「ぐるーぷバク」の皆さんによる人形劇があります。</p>
+<p class="meta">対象：乳幼児と保護者 先着40組／事前の申し込みが必要です（12月15日午後5時まで）。</p>
+<p class="src">引用元：船橋市｜<a href="https://www.city.funabashi.lg.jp/shisetsu/kosodatesien/0005/0004/0002/shintakane-gyoji.html" target="_blank" rel="noopener noreferrer">児童ホームだより／行事案内（新高根児童ホーム）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="千葉県船橋市" data-genres="story">
+<p><span class="date">12/17（木）・12/20（日）・12/24（木）</span></p>
+<h3><span class="tag story">おはなし会</span>えほんの会</h3>
+<p class="meta">西・中央・東・北の各図書館のおはなし室で、午前10時30分からと午前11時30分からの2回開かれます。絵本や手あそび、わらべうたを親子で楽しめます。</p>
+<p class="meta">対象：0〜3歳児と保護者／事前の予約は不要です。</p>
+<p class="src">引用元：船橋市図書館｜<a href="https://www.lib.city.funabashi.lg.jp/viewer/info.html?id=1372&g=12" target="_blank" rel="noopener noreferrer">えほんの会（0～3歳児向け）</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="千葉県船橋市" data-genres="story">
+<p><span class="date">12/18（金）</span></p>
+<h3><span class="tag story">おはなし会</span>おはなしの会（高根台子育て支援センター）</h3>
+<p class="meta">1回目は午前10時〜10時20分、2回目は午前10時35分〜10時55分。地域の文庫「たんぽぽ文庫」の皆さんが、絵本の読み聞かせや紙芝居をします。</p>
+<p class="meta">対象：乳幼児と保護者 各回先着12組／高根台子育て支援センターへの申し込みが必要です。</p>
+<p class="src">引用元：ふなっこナビ（船橋市）｜<a href="https://www.city.funabashi.lg.jp/funakkonavi/event/8180/8778/01/p151258.html" target="_blank" rel="noopener noreferrer">イベント情報 記事詳細 | ふなっこナビ</a><br>取得日：2026/12/08</p>
+</article>
+
+</div>
+<div class="empty-box" id="empty-current" hidden><p>現在この条件に該当する情報はありません。</p></div>
+</div>
+
+<div id="panel-next" hidden>
+<p id="list-count-next" style="margin-top:14px"></p>
+<div id="event-list-next">
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">1/10（土）・1/24（土）</span></p>
+<h3><span class="tag story">おはなし会</span>小学生おはなし会（中央図書館）</h3>
+<p class="meta">各日午後2時45分〜3時15分、中央図書館1階おはなしのへや。10日は「おはなしたまごの会」、24日は「おはなししるば」の皆さんが担当します。</p><p class="meta">対象：小学生（保護者の同伴もできます）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12369" target="_blank" rel="noopener noreferrer">１月〔小学生〕おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">1/31（土）</span></p>
+<h3><span class="tag story">おはなし会</span>昔話を聞く会</h3>
+<p class="meta">午後4時〜4時45分、中央図書館1階おはなしのへや。「おはなし広場」の皆さんが昔話を語ります。</p><p class="meta">対象：10歳以上／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12373" target="_blank" rel="noopener noreferrer">１月〔小学生～〕昔話を聞く会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">1/7（木）・1/14（木）・1/21（木）ほか</span></p>
+<h3><span class="tag story">おはなし会</span>幼児向けおはなし会（中央図書館）</h3>
+<p class="meta">木曜日は午後4時〜4時30分、土曜日（9日・16日・23日・30日）は午後2時45分〜3時15分。中央図書館1階おはなしのへやで開かれます。</p><p class="meta">対象：おおむね3歳〜小学校低学年（未就学児は保護者同伴）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12368" target="_blank" rel="noopener noreferrer">１月〔幼児～〕おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">1/6（火）・1/13（火）・1/20（火）・1/27（火）</span></p>
+<h3><span class="tag story">おはなし会</span>経堂図書館のおはなし会</h3>
+<p class="meta">各日午後3時30分〜4時、経堂図書館おはなしのへや。6日・20日は「グレーテルの会のおはなしをきく会」、13日・27日は「すいようのおはなし会」です。</p><p class="meta">対象：3歳〜小学校低学年くらいと保護者／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12339" target="_blank" rel="noopener noreferrer">１月〔小学生〕　おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">1/6（火）・1/13（火）・1/20（火）・1/27（火）</span></p>
+<h3><span class="tag story">おはなし会</span>幼児向けおはなし会（鎌田図書館）</h3>
+<p class="meta">各日午後3時〜3時30分、鎌田図書館おはなしの部屋で開かれます。</p><p class="meta">対象：幼児〜小学校低学年／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?1=&amp;pid=12206" target="_blank" rel="noopener noreferrer">1月｛幼児～｝おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">1/6（火）・1/13（火）・1/20（火）・1/27（火）</span></p>
+<h3><span class="tag story">おはなし会</span>水曜日のおはなし会（世田谷図書館）</h3>
+<p class="meta">各日午後3時30分〜4時、世田谷図書館おはなしのへや。「おはなし広場」の皆さんが担当します。</p><p class="meta">対象：3歳くらい〜小学校低学年（保護者の同伴もできます）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?pid=12420" target="_blank" rel="noopener noreferrer">1月〔幼児～〕水曜日のおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">1/15（金）</span></p>
+<h3><span class="tag story">おはなし会</span>赤ちゃんへのおはなし会（世田谷図書館）</h3>
+<p class="meta">午前10時30分〜11時、世田谷図書館おはなしのへや。「おはなし広場」の皆さんが担当します。</p><p class="meta">対象：0〜2歳くらいと保護者／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?pid=12418" target="_blank" rel="noopener noreferrer">1月〔乳幼児〕赤ちゃんへのおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="東京都世田谷区" data-genres="story">
+<p><span class="date">1/5（火）</span></p>
+<h3><span class="tag story">おはなし会</span>さいたのおはなし会</h3>
+<p class="meta">午前11時〜11時30分、世田谷図書館おはなしのへや。「おはなし＊さいた」の皆さんが担当します。</p><p class="meta">対象：2〜4歳くらいと保護者／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：世田谷区立図書館｜<a href="https://libweb.city.setagaya.tokyo.jp/info?pid=12419" target="_blank" rel="noopener noreferrer">1月〔幼児～〕さいたのおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県横浜市" data-genres="story">
+<p><span class="date">1/9（土）</span></p>
+<h3><span class="tag story">おはなし会</span>めぐみ座のおはなし会</h3>
+<p class="meta">午後3時から30分ほど、中図書館2階会議室。読み聞かせボランティアグループ「めぐみ座」の皆さんが担当します。</p><p class="meta">対象：3歳〜小学生（保護者も参加できます）／無料、事前の申し込みは不要です。</p>
+<p class="src">引用元：横浜市中区（中図書館）｜<a href="https://www.city.yokohama.lg.jp/naka/event-bosyu/sonota/megumiza.html" target="_blank" rel="noopener noreferrer">〖中図書館〗めぐみ座のおはなし会</a><br>取得日：2026/12/08</p>
+</article>
+
+<article class="event" data-region="神奈川県横浜市" data-genres="story">
+<p><span class="date">1/14（木）</span></p>
+<h3><span class="tag story">おはなし会</span>はじめてのおはなし会（都筑図書館）</h3>
+<p class="meta">午前10時〜10時25分と午前10時50分〜11時15分、都筑図書館対面朗読室で開かれます。</p><p class="meta">対象：都筑図書館のおはなし会に初めて参加する0〜1歳と保護者／事前の申し込みが必要です（12月24日午前9時30分から受付）。</p>
+<p class="src">引用元：横浜市（都筑図書館）｜<a href="https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/tshokan/tsuzuki/event/ohanashikai.html" target="_blank" rel="noopener noreferrer">おはなし会</a><br>取得日：2026/12/08</p>
+</article>
+</div>
+<div class="empty-box" id="empty-next" hidden><p>現在この条件に該当する情報はありません。</p></div>
+</div>
+
+<div id="panel-other" hidden>
+<div class="empty-box"><p>現在この条件に該当する情報はありません。</p><p>「今月の予定」に戻ると、今月の予定が見られます。</p></div>
+</div>
+
+<p class="note">このページでは、主催者の公式ページで確認できた事実を、短くまとめて紹介しています。文章や写真の転載はしていません。開催の変更や中止、申し込みの詳しい方法は、引用元の公式ページでご確認ください。</p>
+<p class="reset-line">閲覧設定（選んだ期間と種類）は、このブラウザに保存されます。<button type="button" id="reset-prefs">閲覧設定をリセット</button></p>
+</section>
+</main>
+<footer class="site"><div class="foot-in">
+<nav aria-label="フッターメニュー"><ul><li><a href="index.html">トップ</a></li><li><a href="art.html">芸術</a></li><li><a href="anyone.html">誰でも</a></li><li><a href="together.html">仲間と観客</a></li><li><a href="family.html">家族と地域</a></li><li><a href="start.html">始め方</a></li><li class="news"><a href="news.html" aria-current="page">ニュース</a></li><li class="culture"><a href="culture/">人形劇文化</a></li></ul></nav>
+<p>監修：<a href="sumiko_sato/">佐藤澄子</a></p>
+<p>保存版（GitHub Pages）：<a href="https://amateurpuppetry.github.io/">https://amateurpuppetry.github.io/</a> ― ドメインやサーバーの契約に左右されず読める保存版です。</p>
+<p>アマチュア人形劇の薦め ― 軍手とフェルトと、仲間の笑顔で作る小さな舞台の世界へ。</p>
+</div></footer>
+<div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+(function(){
+  var KEY="puppet_info_preferences_v1";
+  var state={region_id:"all",view:"current",genre:"all",schema_version:1,region_views:{}};
+  function save(){ try{ document.cookie=KEY+"="+encodeURIComponent(JSON.stringify(state))+"; Max-Age="+(365*24*60*60)+"; Path=/mb/; SameSite=Lax; Secure"; }catch(e){} }
+  function load(){ try{ var m=document.cookie.match(new RegExp("(?:^|; )"+KEY+"=([^;]*)")); if(!m) return; var v=JSON.parse(decodeURIComponent(m[1])); if(v && v.schema_version===1){ if(["current","next","news","archive"].indexOf(v.view)>=0) state.view=v.view; if(["all","puppet","story"].indexOf(v.genre)>=0) state.genre=v.genre; if(typeof v.region_id==="string") state.region_id=v.region_id; if(v.region_views && typeof v.region_views==="object") state.region_views=v.region_views; } }catch(e){} }
+  var viewBtns=document.querySelectorAll("[data-view]"), genreBtns=document.querySelectorAll("[data-genre]");
+  var regionSel=document.getElementById("region-select");
+  var panels={current:document.getElementById("panel-current"),next:document.getElementById("panel-next"),other:document.getElementById("panel-other")};
+  var lists={current:Array.prototype.slice.call(document.querySelectorAll("#event-list-current .event")),next:Array.prototype.slice.call(document.querySelectorAll("#event-list-next .event"))};
+  var countEls={current:document.getElementById("list-count-current"),next:document.getElementById("list-count-next")};
+  var emptyEls={current:document.getElementById("empty-current"),next:document.getElementById("empty-next")};
+  var monthLabel={current:"12月の予定",next:"1月の予定"};
+  function hasGenre(ev,g){ return g==="all" || (" "+ev.getAttribute("data-genres")+" ").indexOf(" "+g+" ")>=0; }
+  function inRegion(ev){ return state.region_id==="all" || ev.getAttribute("data-region")===state.region_id; }
+  function render(){
+    viewBtns.forEach(function(b){ var v=b.getAttribute("data-view"); var main=b.querySelector(".vt-main"); if(main && (v==="current"||v==="next")) main.textContent=(v==="current"?"今月の予定":"来月の予定")+" ("+lists[v].length+")"; b.setAttribute("aria-pressed", v===state.view?"true":"false"); });
+    genreBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-genre")===state.genre?"true":"false"); });
+    var isList = state.view==="current" || state.view==="next";
+    panels.current.hidden = state.view!=="current";
+    panels.next.hidden = state.view!=="next";
+    panels.other.hidden = isList;
+    document.querySelector(".genre-tabs").style.display = isList ? "" : "none";
+    document.querySelector(".region-line").style.display = isList ? "" : "none";
+    document.getElementById("region-chips").style.display = isList ? "" : "none";
+    document.querySelector(".region-more").style.display = isList ? "" : "none";
+    if(!isList) return;
+    var evs=lists[state.view];
+    // genre counts (within view+region)
+    genreBtns.forEach(function(b){ var g=b.getAttribute("data-genre"); var n=evs.filter(function(ev){ return inRegion(ev) && hasGenre(ev,g); }).length; var base=(g==="all"?"すべて":g==="puppet"?"人形劇":"おはなし会"); b.textContent=base+" ("+n+")"; });
+    // region chips (top 10: user's most-viewed first, then most articles) + drilldown select for the rest
+    var counts={}, order=[];
+    evs.forEach(function(ev){ if(!hasGenre(ev,state.genre)) return; var r=ev.getAttribute("data-region"); if(!(r in counts)){ counts[r]=0; order.push(r); } counts[r]++; });
+    if(state.region_id!=="all" && !(state.region_id in counts)) state.region_id="all";
+    var total=evs.filter(function(ev){ return hasGenre(ev,state.genre); }).length;
+    var sorted=order.slice().sort(function(a,b){ var va=state.region_views[a]||0, vb=state.region_views[b]||0; if(vb!==va) return vb-va; if(counts[b]!==counts[a]) return counts[b]-counts[a]; return a<b?-1:1; });
+    var top=sorted.slice(0,10);
+    if(state.region_id!=="all" && top.indexOf(state.region_id)<0) top.push(state.region_id);
+    var chips=document.getElementById("region-chips"); chips.innerHTML="";
+    var mkChip=function(val,label){ var btn=document.createElement("button"); btn.type="button"; btn.textContent=label; btn.setAttribute("aria-pressed", state.region_id===val?"true":"false"); btn.addEventListener("click", function(){ setRegion(val); }); chips.appendChild(btn); };
+    mkChip("all","すべて ("+total+")");
+    top.forEach(function(r){ mkChip(r, r+" ("+counts[r]+")"); });
+    regionSel.innerHTML="";
+    var opt0=document.createElement("option"); opt0.value=""; opt0.textContent="選んでください"; regionSel.appendChild(opt0);
+    sorted.forEach(function(r){ var o=document.createElement("option"); o.value=r; o.textContent=r+" ("+counts[r]+")"; regionSel.appendChild(o); });
+    regionSel.value = top.indexOf(state.region_id)>=0 || state.region_id==="all" ? "" : state.region_id;
+    // list
+    var n=0;
+    evs.forEach(function(ev){ var show=inRegion(ev) && hasGenre(ev,state.genre); ev.hidden=!show; if(show) n++; });
+    countEls[state.view].textContent=monthLabel[state.view]+"　"+n+"件";
+    emptyEls[state.view].hidden = n!==0;
+  }
+  viewBtns.forEach(function(b){ b.addEventListener("click", function(){ state.view=b.getAttribute("data-view"); save(); render(); }); });
+  genreBtns.forEach(function(b){ b.addEventListener("click", function(){ state.genre=b.getAttribute("data-genre"); save(); render(); }); });
+  function setRegion(v){ state.region_id=v; if(v!=="all"){ state.region_views[v]=(state.region_views[v]||0)+1; } save(); render(); }
+  regionSel.addEventListener("change", function(){ if(regionSel.value) setRegion(regionSel.value); });
+  document.getElementById("reset-prefs").addEventListener("click", function(){ try{ document.cookie=KEY+"=; Max-Age=0; Path=/mb/; SameSite=Lax; Secure"; }catch(e){} state.view="current"; state.genre="all"; state.region_id="all"; state.region_views={}; render(); });
+  load(); render();
+})();
+</script>
+</body>
+</html>
