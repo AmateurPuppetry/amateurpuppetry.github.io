@@ -1,0 +1,52 @@
+name: Sync site from lboo.jp
+
+on:
+  schedule:
+    # 08:45 JST = 23:45 UTC (previous day)
+    - cron: '45 23 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync-from-lboo.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download changed files listed in the manifest on lboo.jp
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, urllib.request, pathlib, sys
+          base = 'https://lboo.jp/mb/'
+          with urllib.request.urlopen(base + 'sync-manifest.json') as r:
+              manifest = json.load(r)
+          updated = []
+          for path, h in manifest['files'].items():
+              p = pathlib.Path(path)
+              if p.exists() and hashlib.sha256(p.read_bytes()).hexdigest() == h:
+                  continue
+              with urllib.request.urlopen(base + path) as r:
+                  data = r.read()
+              if hashlib.sha256(data).hexdigest() != h:
+                  print('hash mismatch after download:', path)
+                  sys.exit(1)
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_bytes(data)
+              updated.append(path)
+          print('updated files:', updated)
+          PY
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to sync."
+          else
+            git commit -m "Sync from lboo.jp (automated)"
+            git push
+          fi
