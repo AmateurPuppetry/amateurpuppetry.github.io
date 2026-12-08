@@ -84,13 +84,9 @@ footer.site{border-top:3px dashed var(--line);background:var(--paper)}
   nav.main{margin-left:0}
 }
 
-/* 人形劇文化は本編（トップ〜始め方）とは別の読み物枠として区切る */
-nav.main li.culture{margin-left:20px;position:relative}
-nav.main li.culture::before{content:"";position:absolute;left:-13px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+/* 人形劇文化は1階層目（トップ・イベント情報と同列）。ピンクの破線スタイルだけ残し、区切りは付けない */
 nav.main li.culture a{background:#fdf0f6;border:2px dashed var(--pink);color:var(--ink)}
 nav.main li.culture a[aria-current]{background:var(--pink);border-color:var(--pink);color:#fff}
-.foot-in nav li.culture{margin-left:14px;padding-left:14px;border-left:2px solid var(--line)}
-@media (max-width:560px){ nav.main li.culture{margin-left:12px} nav.main li.culture::before{left:-8px} }
 .next a{margin-left:4px;margin-right:4px}
 @media (min-width:561px){ .timeline th:first-child,.timeline td:first-child{white-space:nowrap} }
 
