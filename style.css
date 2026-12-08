@@ -94,10 +94,12 @@ nav.main li.culture a[aria-current]{background:var(--pink);border-color:var(--pi
 .next a{margin-left:4px;margin-right:4px}
 @media (min-width:561px){ .timeline th:first-child,.timeline td:first-child{white-space:nowrap} }
 
-/* ニュースも本編とは別の枠として区切る（人形劇文化と同じ扱い） */
-nav.main li.news{margin-left:20px;position:relative}
-nav.main li.news::before{content:"";position:absolute;left:-13px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+/* イベント情報は1階層目（トップの隣）。緑の破線スタイルだけ残し、区切りは付けない */
 nav.main li.news a{background:#eef7f1;border:2px dashed var(--green);color:var(--ink)}
 nav.main li.news a[aria-current]{background:var(--green);border-color:var(--green);color:#fff}
-.foot-in nav li.news{margin-left:14px;padding-left:14px;border-left:2px solid var(--line)}
-@media (max-width:560px){ nav.main li.news{margin-left:12px} nav.main li.news::before{left:-8px} }
+
+/* 2階層目（芸術〜始め方）は人形劇文化と同じく区切って並べる */
+nav.main li.second{margin-left:20px;position:relative}
+nav.main li.second::before{content:"";position:absolute;left:-13px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.foot-in nav li.second{margin-left:14px;padding-left:14px;border-left:2px solid var(--line)}
+@media (max-width:560px){ nav.main li.second{margin-left:12px} nav.main li.second::before{left:-8px} }

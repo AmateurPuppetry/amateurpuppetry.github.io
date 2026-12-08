@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>アマチュア人形劇＆おはなし会ニュース｜アマチュア人形劇の薦め</title>
+<title>アマチュア人形劇＆おはなし会イベント情報｜アマチュア人形劇の薦め</title>
 <meta name="description" content="地域で活動する人形劇とおはなし会の予定をお知らせします。">
-<link rel="stylesheet" href="style.css?v=20261208a">
+<link rel="stylesheet" href="style.css?v=20261208b">
 <style>
 .news-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px}
 .news-tabs button,.genre-tabs button{font:inherit;font-size:.95rem;font-weight:700;padding:8px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);cursor:pointer}
@@ -29,8 +29,7 @@
 .tag{display:inline-block;font-size:.82rem;font-weight:800;border-radius:999px;padding:1px 12px;margin-right:6px;color:#fff}
 .tag.puppet{background:var(--red)} .tag.story{background:var(--blue)}
 .event .date{font-weight:900;font-size:1.05rem}
-body.show-region .event::before{content:attr(data-region);display:block;font-weight:700;color:var(--muted);font-size:.92rem;margin-bottom:2px}
-#event-list-archive .event::before{content:attr(data-region);display:block;font-weight:700;color:var(--muted);font-size:.92rem;margin-bottom:2px}
+#event-list-current .event::before,#event-list-next .event::before,#event-list-archive .event::before{content:attr(data-region);display:block;font-weight:700;color:var(--muted);font-size:.92rem;margin-bottom:2px}
 .archive-link{font-size:.88rem;margin:10px 0}
 .empty-box{background:var(--paper);border:3px dashed #e5d5b8;border-radius:18px;padding:20px 22px;margin:16px 0;text-align:center}
 .reset-line{margin-top:26px;font-size:.9rem}
@@ -42,17 +41,13 @@ body.show-region .event::before{content:attr(data-region);display:block;font-wei
 <div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="site"><div class="site-in">
 <a class="logo" href="index.html"><span class="gloves" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--blue)"></i></span>アマチュア人形劇の薦め</a>
-<nav class="main" aria-label="メインメニュー"><ul><li><a href="index.html">トップ</a></li><li><a href="art.html">芸術</a></li><li><a href="anyone.html">誰でも</a></li><li><a href="together.html">仲間と観客</a></li><li><a href="family.html">家族と地域</a></li><li><a href="start.html">始め方</a></li><li class="news"><a href="news.html" aria-current="page">ニュース</a></li><li class="culture"><a href="culture/">人形劇文化</a></li></ul></nav>
+<nav class="main" aria-label="メインメニュー"><ul><li><a href="index.html">トップ</a></li><li class="news"><a href="news.html" aria-current="page">イベント情報</a></li><li class="second"><a href="art.html">芸術</a></li><li><a href="anyone.html">誰でも</a></li><li><a href="together.html">仲間と観客</a></li><li><a href="family.html">家族と地域</a></li><li><a href="start.html">始め方</a></li><li class="culture"><a href="culture/">人形劇文化</a></li></ul></nav>
 </div></header>
 <main>
 <div class="hero">
-<span class="kicker">アマチュア人形劇＆おはなし会ニュース</span>
+<span class="kicker">アマチュア人形劇＆おはなし会イベント情報</span>
 <h1>地域の舞台は、<br>近くで開かれています</h1>
 <p class="lead">各地で人形劇やおはなし会を開いている皆さんの活動を応援するページです。公演やおはなし会の予定を、主催者の公式ページへの案内とあわせてお知らせします。</p>
-</div>
-<div class="guide">
-<img src="img/guide-woman.jpg" alt="エプロン姿の案内役の女性のイラスト">
-<p><span class="who">案内役から、ひとこと</span>図書館や児童ホームでは、毎月のように人形劇やおはなし会が開かれています。申し込みや参加の詳しいことは、それぞれの公式ページで確認してくださいね。</p>
 </div>
 
 <section>
@@ -4373,13 +4368,18 @@ body.show-region .event::before{content:attr(data-region);display:block;font-wei
 <p class="archive-link"><a href="#" id="back-current">今月の予定に戻る</a></p>
 </div>
 
+<div class="guide">
+<img src="img/guide-woman.jpg" alt="エプロン姿の案内役の女性のイラスト">
+<p><span class="who">案内役から、ひとこと</span>図書館や児童ホームでは、毎月のように人形劇やおはなし会が開かれています。申し込みや参加の詳しいことは、それぞれの公式ページで確認してくださいね。</p>
+</div>
+
 <p class="note">このページでは、主催者の公式ページで確認できた事実を、短くまとめて紹介しています。文章や写真の転載はしていません。開催の変更や中止、申し込みの詳しい方法は、引用元の公式ページでご確認ください。</p>
 <p class="reset-line">閲覧設定（選んだ期間と種類）は、このブラウザに保存されます。<button type="button" id="reset-prefs">閲覧設定をリセット</button></p>
 <p class="archive-link"><a href="#" id="show-archive">過去に掲載した予定を見る</a></p>
 </section>
 </main>
 <footer class="site"><div class="foot-in">
-<nav aria-label="フッターメニュー"><ul><li><a href="index.html">トップ</a></li><li><a href="art.html">芸術</a></li><li><a href="anyone.html">誰でも</a></li><li><a href="together.html">仲間と観客</a></li><li><a href="family.html">家族と地域</a></li><li><a href="start.html">始め方</a></li><li class="news"><a href="news.html" aria-current="page">ニュース</a></li><li class="culture"><a href="culture/">人形劇文化</a></li></ul></nav>
+<nav aria-label="フッターメニュー"><ul><li><a href="index.html">トップ</a></li><li class="news"><a href="news.html" aria-current="page">イベント情報</a></li><li class="second"><a href="art.html">芸術</a></li><li><a href="anyone.html">誰でも</a></li><li><a href="together.html">仲間と観客</a></li><li><a href="family.html">家族と地域</a></li><li><a href="start.html">始め方</a></li><li class="culture"><a href="culture/">人形劇文化</a></li></ul></nav>
 <p>監修：<a href="sumiko_sato/">佐藤澄子</a></p>
 <p>保存版（GitHub Pages）：<a href="https://amateurpuppetry.github.io/">https://amateurpuppetry.github.io/</a> ― ドメインやサーバーの契約に左右されず読める保存版です。</p>
 <p>アマチュア人形劇の薦め ― 軍手とフェルトと、仲間の笑顔で作る小さな舞台の世界へ。</p>
@@ -4412,7 +4412,6 @@ body.show-region .event::before{content:attr(data-region);display:block;font-wei
     document.querySelector(".region-line").style.display = isList ? "" : "none";
     document.getElementById("region-chips").style.display = isList ? "" : "none";
     document.querySelector(".region-more").style.display = isList ? "" : "none";
-    document.body.classList.toggle("show-region", isList && state.region_id==="all");
     if(state.view==="archive"){ var an=lists.archive.length; countEls.archive.textContent="先月以前に掲載した予定　"+an+"件"; emptyEls.archive.hidden=an!==0; return; }
     if(!isList) return;
     var evs=lists[state.view];
