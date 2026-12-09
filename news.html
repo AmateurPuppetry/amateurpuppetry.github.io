@@ -4660,7 +4660,7 @@
     if(isMobile){
       var saved=sorted.filter(function(r){ return (state.region_views[r]||0)>0; });
       var rest=sorted.filter(function(r){ return !((state.region_views[r]||0)>0); });
-      top=saved.concat(rest.slice(0,5));
+      top=saved.slice(0,3).concat(rest.slice(0,5));
     } else {
       top=sorted.slice(0,10);
     }
