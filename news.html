@@ -21,7 +21,8 @@
 .region-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
 .region-chips button{font:inherit;font-size:.92rem;font-weight:700;padding:7px 13px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);cursor:pointer}
 .region-chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.region-more{margin:8px 0 0;font-size:.95rem}
+.region-more{margin:8px 0 0;font-size:1rem}
+.region-more select{font:inherit;font-size:1rem;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;max-width:100%}
 .event{border:3px solid var(--line);border-radius:18px;padding:18px 20px;margin:16px 0;background:#fff}
 .event h3{margin:6px 0 8px;font-size:1.22rem;line-height:1.5}
 .event .meta{margin:.2em 0;font-size:1rem}
@@ -4626,7 +4627,15 @@
     genreBtns.forEach(function(b){ var g=b.getAttribute("data-genre"); var n=evs.filter(function(ev){ return inRegion(ev) && hasGenre(ev,g); }).length; var base=(g==="all"?"すべて":g==="puppet"?"人形劇":"おはなし会"); b.textContent=base+" ("+n+")"; });
     var total=evs.filter(function(ev){ return hasGenre(ev,state.genre); }).length;
     var sorted=order.slice().sort(function(a,b){ var va=state.region_views[a]||0, vb=state.region_views[b]||0; if(vb!==va) return vb-va; if(counts[b]!==counts[a]) return counts[b]-counts[a]; return a<b?-1:1; });
-    var top=sorted.slice(0,10);
+    var isMobile=window.matchMedia("(max-width: 560px)").matches;
+    var top;
+    if(isMobile){
+      var saved=sorted.filter(function(r){ return (state.region_views[r]||0)>0; });
+      var rest=sorted.filter(function(r){ return !((state.region_views[r]||0)>0); });
+      top=saved.concat(rest.slice(0,5));
+    } else {
+      top=sorted.slice(0,10);
+    }
     if(state.region_id!=="all" && top.indexOf(state.region_id)<0) top.push(state.region_id);
     var chips=document.getElementById("region-chips"); chips.innerHTML="";
     var mkChip=function(val,label){ var btn=document.createElement("button"); btn.type="button"; btn.textContent=label; btn.setAttribute("aria-pressed", state.region_id===val?"true":"false"); btn.addEventListener("click", function(){ setRegion(val); }); chips.appendChild(btn); };
@@ -4645,6 +4654,7 @@
   viewBtns.forEach(function(b){ b.addEventListener("click", function(){ state.view=b.getAttribute("data-view"); save(); render(); }); });
   genreBtns.forEach(function(b){ b.addEventListener("click", function(){ state.genre=b.getAttribute("data-genre"); save(); render(); }); });
   function setRegion(v){ state.region_id=v; if(v!=="all"){ state.region_views[v]=(state.region_views[v]||0)+1; } save(); render(); }
+  if(window.matchMedia){ var mq=window.matchMedia("(max-width: 560px)"); if(mq.addEventListener) mq.addEventListener("change", function(){ render(); }); }
   regionSel.addEventListener("change", function(){ if(regionSel.value) setRegion(regionSel.value); });
   document.getElementById("show-archive").addEventListener("click", function(e){ e.preventDefault(); state.view="archive"; save(); render(); document.querySelector(".news-tabs").scrollIntoView(); });
   document.getElementById("back-current").addEventListener("click", function(e){ e.preventDefault(); state.view="current"; save(); render(); document.querySelector(".news-tabs").scrollIntoView(); });
