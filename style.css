@@ -94,8 +94,9 @@ nav.main li.culture a[aria-current]{background:var(--pink);border-color:var(--pi
 nav.main li.news a{background:#eef7f1;border:2px dashed var(--green);color:var(--ink)}
 nav.main li.news a[aria-current]{background:var(--green);border-color:var(--green);color:#fff}
 
-/* 2階層目（芸術〜始め方）は人形劇文化と同じく区切って並べる */
-nav.main li.second{margin-left:20px;position:relative}
-nav.main li.second::before{content:"";position:absolute;left:-13px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
-.foot-in nav li.second{margin-left:14px;padding-left:14px;border-left:2px solid var(--line)}
-@media (max-width:560px){ nav.main li.second{margin-left:12px} nav.main li.second::before{left:-8px} }
+/* トップも1階層目。非選択は黄色の破線＋薄い黄色背景、選択中は黄色で塗る（文化・イベントと同ルール） */
+nav.main li.top a{background:#fdf6e0;border:2px dashed var(--yellow);color:var(--ink)}
+nav.main li.top a[aria-current]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+
+/* サブメニューはグランドメニューの下に点線を挟んで置く。フッター側も同じ形 */
+.foot-in nav.foot-sub{border-top:3px dashed var(--line);padding-top:12px}
